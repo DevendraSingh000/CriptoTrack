@@ -31,17 +31,17 @@ async function getCoins() {
 
 }
 
-function renderCoins() {
-
+function renderCoins(data = coins) {
     const coinList = document.getElementById("coinList");
-
     coinList.innerHTML = "";
 
-    const rows = coins.map((coin) => {
-
+    const rows = data.map((coin, index) => {
         const tr = document.createElement("tr");
-
         tr.className = "border-b group border-gray-100 hover:bg-gray-50 transition";
+
+        const numberTd = document.createElement("td");
+        numberTd.className = "px-6 py-4 text-gray-500";
+        numberTd.textContent = index + 1;
 
         const nameTd = document.createElement("td");
         nameTd.className = "px-6 py-4";
@@ -68,37 +68,57 @@ function renderCoins() {
         coinBox.append(img, nameBox);
         nameTd.append(coinBox);
 
-        const priceTd = document.createElement("td");
-        priceTd.className = "px-6 py-4 font-medium text-gray-400 group-hover:text-gray-800 transition";
 
+        const priceTd = document.createElement("td");
+        priceTd.className = "px-6 py-4 text-gray-400 group-hover:text-gray-800";
         priceTd.textContent = "$" + coin.current_price.toLocaleString("en-US");
 
+
+
         const changeTd = document.createElement("td");
-        changeTd.className = "px-6 py-4 font-medium";
+        changeTd.className = "px-6 py-4 group-hover:text-gray-800";
 
         const change = coin.price_change_percentage_24h;
-        console.log(change);
+        changeTd.textContent = change.toFixed(2) + "%";
 
-        changeTd.textContent = change + "%";
-
-        if (change >= 0) {
-            changeTd.className += " text-green-600";
-        } else {
-            changeTd.className += " text-red-500";
-        }
+        changeTd.className += change >= 0
+            ? " text-green-600"
+            : " text-red-500";
 
         const marketCapTd = document.createElement("td");
-        marketCapTd.className = "px-6 py-4 text-gray-700";
+        marketCapTd.className = "px-6 py-4 text-gray-400 group-hover:text-gray-800";
         marketCapTd.textContent = "$" + coin.market_cap.toLocaleString("en-US");
 
-        tr.append(nameTd, priceTd, changeTd, marketCapTd);
+        const watchlistTd = document.createElement("td");
+        watchlistTd.className = "px-6 py-4 ";
+
+        const watchBtn = document.createElement("button");
+        watchBtn.className = "fa-regular fa-star text-md text-center text-gray-400 hover:text-yellow-400";
+        watchlistTd.append(watchBtn);
+        tr.append(numberTd, nameTd, priceTd, changeTd, marketCapTd, watchlistTd);
 
         return tr;
-
     });
 
     coinList.append(...rows);
-
 }
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function () {
+    const searchValue = searchInput.value.toLowerCase();
+
+    const filteredCoins = coins.filter((coin) => {
+        return (
+            coin.name.toLowerCase().includes(searchValue) ||
+            coin.symbol.toLowerCase().includes(searchValue)
+        );
+    });
+    if (filteredCoins.length === 0) {
+        coinList.innerHTML = `<tr><td colspan="4" class="text-center py-5 text-gray-400">No coins found!</td></tr>`;
+        return;
+    }
+    renderCoins(filteredCoins);
+});
 
 getCoins();
