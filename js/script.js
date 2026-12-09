@@ -77,7 +77,7 @@ async function apiFetch(endpoint) {
   if (!response.ok) {
 
     let message = `CoinGecko API error (${response.status})`;
-
+    
     try {
       const errorData = await response.json();
 
@@ -1421,3 +1421,4 @@ document.getElementById("searchHint")
   .classList.remove("hidden");
 
 loadInitialData();
+
