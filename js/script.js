@@ -1,7 +1,7 @@
 
 
 
-const API_KEY = "CG-5LkmiJqibd5T3uK5hdLUTnwh";
+import {API_KEY} from "js/config.js"
 const API_BASE = "https://api.coingecko.com/api/v3";
 
 let coins = [];
