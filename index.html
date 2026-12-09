@@ -4,19 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crypto Tracker</title>
+    <title>CryptoTrack | Live Cryptocurrency Market</title>
+
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 
-<body class="bg-slate-950 text-white">
+<body class="min-h-screen bg-slate-950 text-white">
 
-    <div class="min-h-screen flex">
+    <div class="min-h-screen md:flex">
 
-        <!-- SideNavbar -->
-        <aside class="hidden md:flex w-64 flex-col border-r border-slate-800 p-6">
+        <!-- SIDEBAR -->
+        <aside class="hidden w-64 shrink-0 flex-col border-r border-slate-800 p-6 md:flex">
 
             <h1 class="text-2xl font-bold text-emerald-400">
                 Crypto<span class="text-white">Track</span>
@@ -24,145 +23,201 @@
 
             <nav class="mt-10 space-y-3">
 
-                <a href="#" id="dashboardBtn" class="nav-link flex items-center gap-3 rounded-xl px-4 py-3 transition"
-                    <span><i class="fa-solid fa-house"></i></span>
+                <button id="dashboardBtn"
+                    class="nav-link flex w-full items-center gap-3 rounded-xl bg-emerald-500/10 px-4 py-3 text-left text-emerald-400">
+                    <i class="fa-solid fa-house"></i>
                     Dashboard
-                </a>
+                </button>
 
-                <a href="#" id="watchlistBtn" class="nav-link flex items-center gap-3 rounded-xl px-4 py-3 transition"
-                    <span><i class="fa-solid fa-heart"></i></span>
+                <button id="watchlistBtn"
+                    class="nav-link flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-slate-400 hover:bg-slate-900">
+                    <i class="fa-solid fa-star"></i>
                     Watchlist
-                </a>
+                </button>
 
             </nav>
 
             <div class="mt-auto rounded-xl bg-slate-900 p-4">
                 <p class="text-sm text-slate-400">Market tracker</p>
                 <p class="mt-2 font-semibold">Track your favorite coins</p>
+                <p class="mt-2 text-xs text-slate-500">Data provided by CoinGecko</p>
             </div>
 
         </aside>
 
+        <!-- MAIN CONTENT -->
+        <main class="min-w-0 flex-1">
 
-        <!-- Main Content -->
-        <div class="flex-1 min-w-0">
+            <!-- HEADER -->
+            <header class="border-b border-slate-800 p-4 md:p-6">
 
-            <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 p-4 md:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
 
-                <div>
-                    <h2 class="text-xl font-bold md:text-2xl">
-                        Crypto Market
-                    </h2>
+                    <div>
+                        <h2 class="text-xl font-bold md:text-2xl">
+                            Crypto Market
+                        </h2>
 
-                    <p class="mt-1 text-sm text-slate-400">
-                        Track crypto prices in real time
-                    </p>
+                        <p class="mt-1 text-sm text-slate-400">
+                            Live cryptocurrency prices and market data
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <select id="currencySelect" aria-label="Select currency"
+                            class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm">
+
+                            <option value="usd">USD ($)</option>
+                            <option value="inr">INR (₹)</option>
+
+                        </select>
+
+                        <button id="refreshBtn"
+                            class="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60">
+
+                            <i class="fa-solid fa-rotate mr-1"></i>
+                            Refresh
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3">
+                <!-- MOBILE NAVIGATION -->
+                <div class="mt-4 flex flex-wrap gap-2 md:hidden">
 
-                    <input type="text" placeholder="Search coin..." id="searchInput"
-                        class="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 outline-none focus:border-emerald-500 sm:w-48">
+                    <button id="mobileDashboardBtn"
+                        class="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-400">
+                        Dashboard
+                    </button>
 
-                    <select class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2">
-                        <option>USD</option>
-                        <option>INR</option>
-                    </select>
-
-                    <button
-                        class="rounded-lg bg-emerald-500 px-4 py-2 font-medium text-slate-950 hover:bg-emerald-400 active:scale-90">
-                        <i class="fa-solid fa-arrow-rotate-left"></i> Refresh
+                    <button id="mobileWatchlistBtn" class="rounded-lg bg-slate-900 px-3 py-2 text-sm text-slate-300">
+                        Watchlist
                     </button>
 
                 </div>
 
+                <!-- SEARCH AND SORT -->
+                <div class="mt-4 grid gap-3 sm:grid-cols-[minmax(220px,1fr)_220px]">
+
+                    <label class="relative block">
+
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+
+                        <input id="searchInput" type="search" autocomplete="off"
+                            placeholder="Search any coin by name or symbol..."
+                            class="w-full rounded-lg border border-slate-700 bg-slate-900 py-2.5 pl-10 pr-4 outline-none focus:border-emerald-500">
+
+                    </label>
+
+                    <select id="sortSelect" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm">
+
+                        <option value="default">Sort: Market rank</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="change-high">24h Change: High to Low</option>
+                        <option value="change-low">24h Change: Low to High</option>
+                        <option value="marketcap-high">Market Cap: High to Low</option>
+                        <option value="marketcap-low">Market Cap: Low to High</option>
+
+                    </select>
+
+                </div>
+
+                <p id="searchHint" class="mt-2 hidden text-xs text-slate-500">
+                    Search covers CoinGecko's coin catalogue.
+                </p>
+
             </header>
 
+            <!-- DASHBOARD -->
+            <div class="p-4 md:p-6">
 
-            <!--Main Dashboard -->
-            <main class="p-4 md:p-6">
+                <!-- SUMMARY CARDS -->
+                <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
-                <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-
-                    <!-- Box 1 -->
-                    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                    <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
 
                         <p class="text-sm text-slate-400">
-                            Total Market Cap
+                            Total Crypto Market Cap
                         </p>
 
-                        <h3 class="mt-3 text-2xl font-bold">
-                            --
+                        <h3 id="totalMarketCap" class="mt-3 text-2xl font-bold">
+                            —
                         </h3>
 
-                        <p class="mt-2 text-sm text-slate-500">
-                            Global crypto market
+                        <p class="mt-2 text-xs text-slate-500">
+                            Global market capitalization
                         </p>
 
-                    </div>
+                    </article>
 
-
-                    <!-- Box 2 -->
-                    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                    <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
 
                         <p class="text-sm text-slate-400">
                             24h Market Change
                         </p>
 
-                        <h3 class="mt-3 text-2xl font-bold">
-                            --
+                        <h3 id="marketChange" class="mt-3 text-2xl font-bold">
+                            —
                         </h3>
 
-                        <p class="mt-2 text-sm text-slate-500">
-                            Market performance
+                        <p class="mt-2 text-xs text-slate-500">
+                            Global market performance
                         </p>
 
-                    </div>
+                    </article>
 
-
-                    <!-- Box 3 -->
-                    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                    <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
 
                         <p class="text-sm text-slate-400">
                             Active Cryptocurrencies
                         </p>
 
-                        <h3 class="mt-3 text-2xl font-bold">
-                            --
+                        <h3 id="activeCoins" class="mt-3 text-2xl font-bold">
+                            —
                         </h3>
 
-                        <p class="mt-2 text-sm text-slate-500">
-                            Coins tracked
+                        <p class="mt-2 text-xs text-slate-500">
+                            Tracked by CoinGecko
                         </p>
 
-                    </div>
+                    </article>
 
                 </section>
 
+                <!-- COIN TABLE -->
                 <section class="mt-8">
 
-                    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
 
-                        <h3 id="sectionTitle" class="text-xl font-bold">
-                            Market Overview
-                        </h3>
+                        <div>
 
-                        <p id="sectionSubtitle" class="mt-1 text-sm text-slate-400">
-                            Top cryptocurrencies
-                        </p>
+                            <h3 id="sectionTitle" class="text-xl font-bold">
+                                Market Overview
+                            </h3>
 
-                        <button
-                            class="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800">
-                            All Coins
-                        </button>
+                            <p id="sectionSubtitle" class="mt-1 text-sm text-slate-400">
+                                Top 20 cryptocurrencies by market cap
+                            </p>
+
+                        </div>
+
+                        <span id="resultCount" class="text-sm text-slate-500"></span>
 
                     </div>
 
+                    <div id="statusMessage" role="status"
+                        class="mb-4 hidden rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
+                    </div>
 
-                    <!-- Table Container -->
                     <div class="overflow-x-auto rounded-xl border border-slate-800">
 
-                        <table class="w-full min-w-[750px] text-left">
+                        <table class="w-full min-w-[760px] text-left">
+
                             <thead class="bg-slate-900 text-sm text-slate-400">
 
                                 <tr>
@@ -176,28 +231,55 @@
 
                             </thead>
 
-
-                            <!-- Coin Data -->
-                            <tbody id="coinList">
-
+                            <tbody id="coinList" class="divide-y divide-slate-800">
                             </tbody>
 
                         </table>
 
                     </div>
 
+                    <p class="mt-3 text-xs text-slate-500">
+                        Prices and market statistics are supplied by CoinGecko.
+                    </p>
+
                 </section>
 
-            </main>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- COIN DETAIL MODAL -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+
+        <div
+            class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+
+            <div class="flex items-center justify-between border-b border-slate-800 px-6 py-5">
+
+                <h2 id="detailTitle" class="text-lg font-semibold">
+                    Coin Overview
+                </h2>
+
+                <button id="closeDetailBtn" aria-label="Close details"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div id="detailContent" class="p-6"></div>
 
         </div>
 
     </div>
 
-    <script src="js/config.js"></script>
     <script src="js/script.js"></script>
 
 </body>
-
 
 </html>
